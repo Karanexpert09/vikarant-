@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cricket Prediction</title>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1054958723142653');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1054958723142653&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+  <!-- Favicon -->
+  <link rel="icon" href="logo.png" type="image/png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Shine Effect */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.1), transparent);
+      animation: shine 6s linear infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(25deg); }
+      100% { transform: translateX(100%) rotate(25deg); }
+    }
+
+    .container {
+      position: relative;
+      background: rgba(0,0,0,0.6);
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(50px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .logo {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 3px solid #00ffff;
+      box-shadow: 0 0 15px #00ffff;
+    }
+
+    h1 {
+      color: #00ffff;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    p {
+      color: #ccc;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    /* COUNTDOWN */
+    .countdown {
+      color: #ff4d4d;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    /* LIVE USERS */
+    .live {
+      color: #00ff99;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    /* LIST */
+    .features {
+      text-align: left;
+      margin: 10px 0 15px 0;
+    }
+
+    .features li {
+      list-style: none;
+      color: #fff;
+      margin-bottom: 8px;
+      font-size: 13px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #00ffcc;
+    }
+
+    /* BUTTON */
+    .join-btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: linear-gradient(45deg, #00ffff, #00ff99);
+      color: #000;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 5px #00ffff; }
+      50% { box-shadow: 0 0 20px #00ffff; }
+      100% { box-shadow: 0 0 5px #00ffff; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <img src="logo.png" class="logo">
+
+    <h1>🏏 VIKARANT DADA - CRICKET TRADER</h1>
+    <p>Only High Accuracy Reports</p>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown">
+      ⏳ Offer Ends In: <span id="timer">01:00</span>
+    </div>
+
+    <!-- LIVE USERS -->
+    <div class="live">
+      👥 <span id="users">124</span> People Joining Now...
+    </div>
+
+    <!-- LIST -->
+    <ul class="features">
+      <li>Match Prediction (Deep Analysis)</li>
+      <li>Toss Prediction Accuracy</li>
+      <li>Live Session Entry Tips</li>
+      <li>Safe Entry Guidance</li>
+      <li>Daily Profit Strategy</li>
+    </ul>
+
+    <a href="https://t.me/+h2ROEQQObL81ZGJl" class="join-btn">
+      JOIN TELEGRAM 🔥
+    </a>
+
+  </div>
+
+  <script>
+  // COUNTDOWN TIMER (1 MIN)
+  let time = 60;
+  let timer = document.getElementById("timer");
+
+  let countdown = setInterval(() => {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+
+    timer.innerHTML =
+      (minutes < 10 ? "0" : "") + minutes + ":" +
+      (seconds < 10 ? "0" : "") + seconds;
+
+    if (time <= 0) {
+      clearInterval(countdown);
+
+      // REDIRECT AFTER COUNTDOWN COMPLETE
+      window.location.href = "https://t.me/+h2ROEQQObL81ZGJl";
+    }
+
+    time--;
+  }, 1000);
+
+
+  // FAKE LIVE USERS (same rahega)
+  let users = document.getElementById("users");
+
+  setInterval(() => {
+    let random = Math.floor(Math.random() * 3);
+    users.innerHTML = parseInt(users.innerHTML) + random;
+  }, 3000);
+</script>
+
+</body>
+</html>
